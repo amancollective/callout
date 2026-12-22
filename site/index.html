@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Callout: bookings, quotes, reminders and reviews for your trade</title>
+  <meta name="description" content="Callout runs the admin side of a small service business: an online booking page, quotes customers accept online, text and email reminders, review requests and a customer list, set up for your trade. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#FFF8FA">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Callout" width="160" height="50">
+    <nav><a href="app/">Try the demo</a><a href="https://github.com/amancollective/callout#install-it">Install</a><a href="https://github.com/amancollective/callout">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Bookings, quotes, reminders and reviews. <em>Made for your trade.</em></h1>
+      <p>Quotes in your notes app, bookings in texts, reminders you forget to send and reviews you never ask for. Callout puts the admin side of your business in one place: customers book online, quotes go out fast, reminders cut no-shows and every customer is asked for a review.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="https://github.com/amancollective/callout#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Callout's schedule for a made-up cleaning business. Five jobs are booked for the next 7 days, and a note says Anita Patel accepted quote 102 for $484.49, ready to book. Today shows Hannah Berg's standard clean at 2 PM, and Thursday shows Rosa Martinez's deep clean at 9 AM for $305.">
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>An online booking page</b>Customers pick a service and a free time, from your hours and the jobs you already have.</li>
+        <li><b>Quotes accepted online</b>Lines, tax and a total, sent by email or text, with an Accept button and your own payment link.</li>
+        <li><b>Reminders and review requests</b>An email two days before, a text the evening before, and a review request a few hours after the job.</li>
+        <li><b>Customers and repeat visits</b>Everyone in one list, with notes, and the next visit booked when a regular's job is done.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Run Callout</b> on your own server, with Docker or on Render, and connect your email and, if you like, Twilio for texts.</li>
+        <li><b>Choose your trade.</b> House cleaning, plumbing, lawn care and handyman come with their usual services, prices and hours, for you to change.</li>
+        <li><b>Share your booking link</b>, or send quotes from your phone. Reminders and review requests go out on their own.</li>
+      </ol>
+<pre>docker run -d -p 8080:8080 -v callout-data:/data \
+  -e CALLOUT_PASSWORD='choose-a-long-password' \
+  -e CALLOUT_PUBLIC_URL='https://book.yourbusiness.com' \
+  callout</pre>
+    </section>
+    <section class="card">
+      <h2>Careful with your customers</h2>
+      <p>Texts only go to customers who ticked the box on your booking page, or who told you they agreed, and a STOP reply ends them. Everyone else gets email. Every customer is asked for a review the same way, not just the happy ones, and nobody is asked more than once every six months unless you change it.</p>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Callout is made by Aman Dudeja. To get it set up for your business, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Callout is open source under the GNU AGPL, version 3. The demo's business, customers and prices are made up. Twilio and Google are trademarks of their owners; Callout isn't made by either or connected with them.</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Lets "Deploy to Render" set up Callout in a few clicks. Your customers, jobs and quotes are
+# kept on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: callout
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: callout-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: CALLOUT_PASSWORD
+        generateValue: true
+      - key: CALLOUT_SECRET
+        generateValue: true
+      - key: CALLOUT_DATA_DIR
+        value: /var/data
+      - key: CALLOUT_TRUST_PROXY
+        value: "1"
+      - key: CALLOUT_PUBLIC_URL
+        sync: false
